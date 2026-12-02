@@ -39,6 +39,11 @@ $(document).ready(function () {
         url: "/hobbys.html",
       },
       {
+        active: navbarLinks.blog ? true : false,
+        title: enNavbarData.Blog,
+        url: "/blogs.html",
+      },
+      {
         active: navbarLinks.contact ? true : false,
         title: lang === "de" ? deNavbarData.Contact : (lang === "jp" ? jpNavbarData.Contact : (lang === "th" ? thNavbarData.Contact : enNavbarData.Contact)),
         url: "/contact.html",

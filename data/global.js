@@ -5,6 +5,7 @@ const navbarLinks = {
   project: false,
   jobs: true,
   hobby: true,
+  blog: true,
   contact: true,
 };
 

@@ -8,6 +8,7 @@ const enNavbarData = {
   Project: "Projects",
   Jobs: "Career Experience",
   Hobby: "Hobbys",
+  Blog: "Blog (EN)",
   Contact: "Contact",
 };
 
@@ -349,5 +350,4 @@ const enProjectPageData = {
     </div>
 
   `,
-
 };

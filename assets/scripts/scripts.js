@@ -318,7 +318,7 @@ $(`.lang-option[data-lang="${lang}"]`).addClass('active-lang');
         )
         .join("");
     } else if (lang === "jp") {
-      document.getElementById("page_title").innerText = "職";
+      document.getElementById("page_title").innerText = "職務経歴";
       document.getElementById("jobs_title").innerHTML = jpJobsPageData.title;
       document.getElementById("jobs_data").innerHTML = (jpJobsPageData.items)
         .map(
@@ -438,7 +438,7 @@ $(`.lang-option[data-lang="${lang}"]`).addClass('active-lang');
   } else if (lang === "de") {
     contactTitle = "Kontakt";
   } else if (lang === "jp") {
-    contactTitle = "コンタクト";
+    contactTitle = "連絡先";
   } else if (lang === "th") {
     contactTitle = "ติดต่อ";
   } else {
@@ -600,5 +600,103 @@ $(`.lang-option[data-lang="${lang}"]`).addClass('active-lang');
     hobbyData();
   }
 
+
+  // Blog page (EN only): blogs.html lists published posts, blogs.html?post=<slug> shows one
+  function blogData() {
+    const el = (id) => document.getElementById(id);
+    const formatDate = (date) =>
+      new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+    // periodStart / periodEnd are optional: the dates the story is about, not when it was published
+    const meta = (p) => {
+      const period = p.periodStart
+        ? new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+            .formatRange(new Date(p.periodStart), new Date(p.periodEnd || p.periodStart))
+        : "";
+      // same tag name always gets the same color
+      const hue = (tag) => [...tag].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 0);
+      return `
+        <span class="blog-meta">
+          ${p.tags.map((t) => `<span class="blog-tag" style="--hue: ${hue(t)}">${t}</span>`).join("")}
+        </span>
+        <span class="blog-meta">
+          <time datetime="${p.date}">${formatDate(p.date)}</time>
+          ${period ? `<span>Story: ${period}</span>` : ""}
+        </span>`;
+    };
+    const published = blogPosts
+      .filter((p) => p.status === "published")
+      .sort((a, b) => b.date.localeCompare(a.date));
+    const slug = new URLSearchParams(location.search).get("post");
+    const back = `<a class="blog-back" href="./blogs.html">&larr; Back to Blog</a>`;
+
+    const HASH = "4a164ddc8a73c065bdb1ab0c7a61946f5632c522e1adf711646129d1f05200e0";
+    const locked = sessionStorage.getItem("blog_ok") !== HASH;
+    // Password gate: intro text stays public, posts list and posts need the password.
+    // Client-side only: it hides the page, it does not protect the files.
+    // Unlock lasts for this browser tab (sessionStorage). Only the SHA-256 of the password is stored.
+    const sha256 = async (s) =>
+      [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))]
+        .map((b) => b.toString(16).padStart(2, "0")).join("");
+    const loginForm = `
+      <form id="blog_login" class="blog-login">
+        <input type="password" id="blog_pw" placeholder="Password" autocomplete="current-password" required />
+        <button type="submit" class="btn btn-dark">Enter</button>
+        <p id="blog_err" role="alert"></p>
+      </form>`;
+    const wireLogin = () =>
+      el("blog_login").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if ((await sha256(el("blog_pw").value)) === HASH) {
+          sessionStorage.setItem("blog_ok", HASH);
+          blogData();
+        } else {
+          el("blog_err").innerText = "Wrong password";
+        }
+      });
+
+    if (slug === null) {
+      el("page_title").innerText = "Blog";
+      el("blog_title").innerText = enBlogPageData.title;
+      el("blog_data").innerHTML = `${enBlogPageData.content}
+        <h2 class="blog-section-title">Latest Posts</h2>
+        ${locked ? loginForm : `<div class="blog-grid">${published
+          .map(
+            (p) => `
+          <a class="blog-card" href="./blogs.html?post=${p.slug}">
+            <img src="${p.image}" alt="" loading="lazy" />
+            <div class="blog-card-text">
+              <h3>${p.title}</h3>
+              <p>${p.excerpt || ""}</p>
+              ${meta(p)}
+            </div>
+          </a>`
+          )
+          .join("")}</div>`}`;
+      if (locked) wireLogin();
+      return;
+    }
+
+    el("blog_data").parentElement.classList.add("blog-post");
+    if (locked) {
+      el("page_title").innerText = "Blog";
+      el("blog_title").innerText = "Blog";
+      el("blog_data").innerHTML = loginForm + back;
+      wireLogin();
+      return;
+    }
+    const post = published.find((p) => p.slug === slug);
+    el("page_title").innerText = post ? post.title : "Post not found";
+    el("blog_title").innerText = post ? post.title : "Post not found";
+    el("blog_data").innerHTML = post
+      ? `<div class="blog-post-meta">${meta(post)}</div>
+         <img class="blog-cover" src="${post.image}" alt="" />
+         <div class="blog-body">${post.content}</div>
+         ${back}`
+      : back;
+  }
+
+  if (pathname === "/blogs") {
+    blogData();
+  }
 
 });
