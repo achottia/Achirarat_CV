@@ -38,7 +38,7 @@ blogPosts.push({
 <div class="blog-photos single"><figure><img src="./lang/blog/oberwesel-hike/CL1_13.webp" width="1536" height="2048" loading="lazy" alt="Climbing Cliffs: The Oberwesel to Sankt Goar Hike" /></figure></div>
 <h3>The Grand Finale: Heinerfest</h3>
 <p>I hopped on the train back to <strong>Darmstadt</strong>, just in time for <strong>Heinerfest</strong>! I ended my day at <strong>Ratskeller</strong>, drinking the best beer I’ve ever had and eating churros.</p>
-<div class="blog-photos single"><figure><img src="./lang/blog/oberwesel-hike/CL1_14.webp" width="2048" height="1536" loading="lazy" alt="Climbing Cliffs: The Oberwesel to Sankt Goar Hike" /></figure></div>
+<div class="blog-photos single wide"><figure><img src="./lang/blog/oberwesel-hike/CL1_14.webp" width="2048" height="1536" loading="lazy" alt="Climbing Cliffs: The Oberwesel to Sankt Goar Hike" /></figure></div>
 <h3>The Stats:</h3>
 <ul><li><strong>Distance:</strong> 10.49 km</li><li><strong>Time:</strong> 2 hours 41 minutes</li><li><strong>Difficulty:</strong> &quot;Cliff-hanging&quot; level!</li></ul>
 <div class="blog-photos single"><figure><img src="./lang/blog/oberwesel-hike/CL1_15.webp" width="1179" height="2379" loading="lazy" alt="Climbing Cliffs: The Oberwesel to Sankt Goar Hike" /></figure></div>

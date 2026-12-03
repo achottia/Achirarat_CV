@@ -4,7 +4,7 @@ blogPosts.push({
     image: "./lang/blog/annefrankffm/B2_2.webp",
     excerpt: "Anne Frank does not born in Amsterdam, she was boarn in FFM where her birth and lived house still stay with history",
     date: "2022-06-24",
-    tags: ["Deutschland", "Travel"],
+    tags: ["Deutschland", "History", "Travel"],
     status: "published",
     content: `
       <p>Today was not about grand castles or ancient churches. It was a journey through the streets of Frankfurt to find the girl behind the diary. Most of us know her ending, but few visit her beginning.</p>

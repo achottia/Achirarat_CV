@@ -4,7 +4,7 @@ blogPosts.push({
     image: "./lang/blog/oktoberfest-2023/OKTM1_1.webp",
     excerpt: "Oktoberfest München 2023 celebrates German culture, lifestyle, and travel experiences.",
     date: "2023-09-16",
-    tags: ["Deutschland", "Lifestyle", "Travel"],
+    tags: ["Deutschland", "Travel"],
     status: "published",
     content: `
 <blockquote>Che confusione, sarà perché ti amo….</blockquote>

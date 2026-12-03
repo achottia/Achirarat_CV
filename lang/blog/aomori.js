@@ -4,7 +4,7 @@ blogPosts.push({
     image: "./lang/blog/aomori/AOMO1_1.webp",
     excerpt: "Aomori offers stunning seasonal contrasts and unique local experiences.",
     date: "2023-11-03",
-    tags: ["Japan", "Lifestyle", "Travel"],
+    tags: ["Japan", "Travel"],
     status: "published",
     content: `
 <p>It was a total &quot;Warning&quot; moment. One minute I&#x27;m thinking about apple pie, and the next, I&#x27;m realizing just how hard Northern Japan winters play. As an engineer, I was looking at the road thinking, <em>&quot;I hope the sensor calibration on these buses is ready for this,&quot;</em> while as a Thai person, I was just thinking, <em>&quot;Wait, I didn&#x27;t pack enough layers for this sudden DLC update!&quot;</em></p>
